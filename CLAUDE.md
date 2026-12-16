@@ -1,0 +1,4 @@
+- When adding a text to `src/i18n/en.json`, add its Arabic version to `src/i18n/ar.json`.
+- Write numbers in translated texts with Western digits 0–9, including in Arabic.
+- Run the tests with `npm test`.
+- Make the Windows installer with `npm run tauri build`.
