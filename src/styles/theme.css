@@ -1,0 +1,94 @@
+/* Shared colors (purple identity), light/dark themes and base layout. */
+:root {
+  /* Brand purple */
+  --accent: #7f77dd;
+  --accent-strong: #534ab7;
+  --accent-soft: #eeedfe;
+  --accent-border: #cecbf6;
+  --accent-ink: #3c3489;
+
+  /* Playful colors (presets, shapes, confetti, sand as time runs low) */
+  --amber: #ef9f27;
+  --coral: #d85a30;
+  --pink: #d4537e;
+  --blue: #378add;
+  --teal: #5dcaa5;
+
+  --font-play: "Noto Kufi Arabic", "Baloo 2", system-ui, sans-serif;
+}
+
+:root,
+[data-theme="light"] {
+  --daily-bg: #fffcf5;
+  --daily-ink: #2b2a4a;
+  --daily-glass: #e4e1f5;
+  --btn-bg: #eeedfe;
+  --btn-ink: #3c3489;
+  --entry-bg: #ffffff;
+
+  --exam-bg: #ffffff;
+  --exam-ink: #26215c;
+  --exam-sub: #534ab7;
+  --exam-band: #eeedfe;
+  --exam-tag: #cecbf6;
+  --exam-track: #eeedfe;
+  --exam-bar: #7f77dd;
+
+  --setup-bg: #ffffff;
+  --setup-ink: #26215c;
+  --setup-line: #eeedfe;
+  --setup-row: #f6f5fe;
+}
+
+[data-theme="dark"] {
+  --daily-bg: #1b1e2e;
+  --daily-ink: #f4f1ea;
+  --daily-glass: #3a3f5c;
+  --btn-bg: #3c3489;
+  --btn-ink: #eeedfe;
+  --entry-bg: #2a2f48;
+
+  --exam-bg: #16172a;
+  --exam-ink: #f1f0fb;
+  --exam-sub: #afa9ec;
+  --exam-band: #26215c;
+  --exam-tag: #3c3489;
+  --exam-track: #2d2a55;
+  --exam-bar: #afa9ec;
+
+  --setup-bg: #1f2135;
+  --setup-ink: #f1f0fb;
+  --setup-line: #2d2a55;
+  --setup-row: #26283f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  font-family: "Noto Kufi Arabic", "Segoe UI", system-ui, sans-serif;
+}
+
+#app {
+  height: 100%;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.screen-host {
+  height: 100%;
+}

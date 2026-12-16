@@ -1,0 +1,263 @@
+/* Setup panel: a card over the timer screen. */
+.setup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(22, 23, 42, 0.55);
+  animation: setup-fade 0.2s ease-out;
+}
+@keyframes setup-fade {
+  from { opacity: 0; }
+}
+
+.setup-card {
+  width: min(720px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 24px 28px 28px;
+  border-radius: 20px;
+  background: var(--setup-bg);
+  color: var(--setup-ink);
+  font-family: "Noto Kufi Arabic", "Segoe UI", system-ui, sans-serif;
+  animation: setup-pop 0.2s ease-out;
+}
+@keyframes setup-pop {
+  from { transform: scale(0.96); opacity: 0; }
+}
+
+.setup-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.setup-head h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+}
+.setup-close {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+}
+.setup-close svg { width: 20px; height: 20px; }
+
+.setup-section {
+  padding: 16px 0 4px;
+  border-top: 1px solid var(--setup-line);
+  margin-top: 12px;
+}
+.setup-section h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent-strong);
+}
+[data-theme="dark"] .setup-section h3 { color: #afa9ec; }
+
+.setup-row {
+  display: flex;
+  gap: 16px;
+}
+.setup-row .setup-field { flex: 2; }
+.setup-row .setup-field-small { flex: 1; }
+
+.setup-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  min-width: 0; /* lets text boxes shrink so the card never needs a sideways scrollbar */
+}
+.setup-field > span {
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+.setup-card input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 2px solid var(--accent-border);
+  background: var(--entry-bg);
+  color: inherit;
+  font: inherit;
+  font-size: 17px;
+  user-select: text;
+}
+.setup-card input:focus {
+  outline: none;
+  border-color: var(--accent-strong);
+}
+.setup-card input::placeholder { color: inherit; opacity: 0.45; }
+
+.setup-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.setup-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px 4px 14px;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  font-size: 16px;
+  font-weight: 500;
+}
+[dir="rtl"] .setup-chip { padding: 4px 14px 4px 6px; }
+.setup-chip button {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+}
+.setup-chip button:hover { background: rgba(0, 0, 0, 0.08); }
+.setup-chip svg { width: 14px; height: 14px; }
+
+.setup-add {
+  display: flex;
+  gap: 8px;
+}
+.setup-add input {
+  width: 90px;
+  text-align: center;
+}
+
+.setup-btn {
+  height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.setup-btn-primary {
+  align-self: flex-start;
+  background: var(--accent-strong);
+  color: #fff;
+}
+.setup-btn-quiet {
+  background: transparent;
+  color: var(--coral);
+}
+
+.setup-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.setup-exam {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 14px;
+  border-radius: 12px;
+  background: var(--setup-row);
+}
+[dir="rtl"] .setup-exam { padding: 8px 14px 8px 8px; }
+.setup-exam-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.setup-exam-grade {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--exam-tag);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.setup-exam-time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.setup-empty {
+  font-size: 15px;
+  opacity: 0.7;
+  padding: 4px 0;
+}
+
+.setup-error {
+  min-height: 1.2em;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--coral);
+}
+
+/* Gear button joins the corner column */
+.corner-btn[data-action="setup"] svg { width: 24px; height: 24px; }
+
+/* Sound on/off switch */
+.setup-sound {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.setup-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.setup-card .setup-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.setup-switch-track {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--accent-border);
+  transition: background 0.2s;
+}
+.setup-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+.setup-switch input:checked + .setup-switch-track { background: var(--accent-strong); }
+.setup-switch input:checked + .setup-switch-track::after { transform: translateX(20px); }
+[dir="rtl"] .setup-switch input:checked + .setup-switch-track::after { transform: translateX(-20px); }
+.setup-switch input:focus-visible + .setup-switch-track { outline: 3px solid var(--accent); outline-offset: 2px; }

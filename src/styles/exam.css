@@ -1,0 +1,194 @@
+/* Styles for the exam screen: clean and calm, same purple identity. */
+.exam {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--exam-bg);
+  color: var(--exam-ink);
+  font-family: "Noto Kufi Arabic", "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+  transition: background 0.4s, color 0.4s;
+  --btn-bg: var(--exam-band);
+  --btn-ink: var(--exam-ink);
+}
+
+/* Header band */
+.exam-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 1.8vh 32px;
+  background: var(--exam-band);
+  font-size: clamp(18px, 2.8vh, 30px);
+}
+.exam-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.exam-icon svg,
+.exam-now svg {
+  width: 1.3em;
+  height: 1.3em;
+  color: var(--exam-sub);
+  flex: none;
+}
+.exam-subject {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.exam-grade {
+  background: var(--exam-tag);
+  border-radius: 999px;
+  padding: 0.1em 0.8em;
+  font-size: 0.8em;
+  white-space: nowrap;
+}
+.exam-now {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--exam-sub);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Middle area */
+.exam-stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+.exam-running,
+.exam-over {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.exam-digits {
+  font-size: clamp(90px, 24vh, 300px);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  transition: color 0.4s;
+}
+.exam.is-low .exam-digits { color: var(--coral); }
+
+.exam-progress {
+  width: 70%;
+  height: 12px;
+  margin: 3.5vh 0 2vh;
+  border-radius: 6px;
+  background: var(--exam-track);
+  overflow: hidden;
+}
+.exam-progress-fill {
+  height: 100%;
+  border-radius: 6px;
+  background: var(--exam-bar);
+  transition: width 0.3s linear, background 0.4s;
+}
+.exam.is-low .exam-progress-fill { background: var(--coral); }
+
+.exam-times {
+  font-size: clamp(16px, 2.6vh, 28px);
+  color: var(--exam-sub);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warning banner: its space is always kept, so nothing moves when it appears */
+.exam-warning-slot {
+  height: clamp(48px, 7vh, 72px);
+  margin-top: 2.5vh;
+  display: flex;
+  align-items: center;
+}
+.exam-warning {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.4em 1.2em;
+  border-radius: 10px;
+  background: #faeeda;
+  color: #633806;
+  font-size: clamp(18px, 3vh, 32px);
+  font-weight: 600;
+  visibility: hidden;
+}
+.exam-warning svg { width: 1.2em; height: 1.2em; }
+.exam-warning.is-visible { visibility: visible; }
+.exam-warning.is-new { animation: warn-in 0.5s ease-out, warn-flash 1s ease-in-out 0.5s 3; }
+@keyframes warn-in {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes warn-flash {
+  50% { background: #fac775; }
+}
+
+/* Time's up: always dark, so the whole room notices */
+.exam-over { display: none; }
+.exam[data-state="finished"] {
+  --exam-bg: #16172a;
+  --exam-ink: #f1f0fb;
+  --exam-sub: #afa9ec;
+  --exam-band: #26215c;
+  --exam-tag: #3c3489;
+}
+.exam[data-state="finished"] .exam-running { visibility: hidden; }
+.exam[data-state="finished"] .exam-over {
+  display: flex;
+  animation: over-in 0.6s ease-out;
+}
+.exam-bell svg {
+  width: clamp(60px, 11vh, 120px);
+  height: clamp(60px, 11vh, 120px);
+  color: var(--exam-sub);
+  animation: ring 1s ease-in-out 3;
+  transform-origin: 50% 10%;
+}
+.exam-over-title {
+  font-size: clamp(64px, 15vh, 180px);
+  font-weight: 600;
+  line-height: 1.1;
+  margin-top: 1vh;
+}
+.exam-over-sub {
+  font-size: clamp(24px, 4.5vh, 54px);
+  color: var(--exam-sub);
+  margin-top: 1.5vh;
+}
+@keyframes over-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes ring {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(14deg); }
+  40% { transform: rotate(-12deg); }
+  60% { transform: rotate(8deg); }
+  80% { transform: rotate(-4deg); }
+}
+
+/* Controls */
+.exam-controls {
+  padding: 0 16px 3vh;
+  transition: opacity 0.4s;
+}
+.exam.ui-hidden { cursor: none; }
+.exam.ui-hidden .exam-controls {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exam-warning.is-new,
+  .exam-bell svg { animation: none; }
+}

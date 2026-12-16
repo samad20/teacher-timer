@@ -1,0 +1,181 @@
+/* Control bar shared by both screens. Each screen sets --start-bg for the Start button. */
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.controls-presets,
+.controls-main {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.preset {
+  border: none;
+  border-radius: 999px;
+  background: var(--chip);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 500;
+  padding: 4px 20px;
+  transition: transform 0.15s;
+}
+.preset:hover { transform: translateY(-2px); }
+
+.btn-start,
+.btn-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 999px;
+  font-size: 22px;
+  font-weight: 500;
+  height: 56px;
+  padding: 0 28px;
+  transition: background 0.5s;
+}
+.btn-start svg,
+.btn-reset svg { width: 24px; height: 24px; flex: none; }
+.btn-start {
+  min-width: 170px;
+  background: var(--accent-strong);
+  color: #fff;
+}
+.btn-start:disabled { opacity: 0.4; cursor: default; }
+.btn-reset {
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+}
+
+/* Exam lock: first click while running asks for a second click */
+.btn-start.is-armed,
+.btn-reset.is-armed {
+  background: var(--amber);
+  color: #412402;
+  animation: armed-pulse 0.8s ease-in-out infinite;
+}
+@keyframes armed-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+/* Daily/Exam switch in the bottom corner */
+.mode-switch {
+  position: fixed;
+  bottom: 3vh;
+  inset-inline-start: 24px;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  z-index: 10;
+  transition: opacity 0.3s;
+}
+.mode-switch button {
+  border: none;
+  background: transparent;
+  color: var(--btn-ink);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 16px;
+}
+.mode-switch button[aria-pressed="true"] {
+  background: var(--accent-strong);
+  color: #fff;
+}
+/* Can't switch mode while the timer runs */
+#app[data-state="running"] .mode-switch {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Time entry boxes (always left-to-right, Western digits) */
+.controls-main { align-items: flex-start; }
+.time-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin-inline-end: 8px;
+}
+.te-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.te-field input {
+  width: 64px;
+  height: 56px;
+  border-radius: 12px;
+  border: 2px solid var(--accent-border);
+  background: var(--entry-bg, #fff);
+  color: inherit;
+  font: inherit;
+  font-size: 28px;
+  font-weight: 500;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.2s, opacity 0.3s;
+}
+.te-field input:focus {
+  outline: none;
+  border-color: var(--accent-strong);
+}
+.te-field input:disabled { opacity: 0.55; }
+.te-field span {
+  font-size: 13px;
+  opacity: 0.75;
+}
+.te-colon {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 56px;
+}
+.time-entry.has-error input { border-color: var(--coral); }
+
+/* Space for the error is always kept, so nothing moves when it appears */
+.controls-error {
+  min-height: 1.3em;
+  margin-top: -6px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--coral);
+}
+
+/* Theme, language and fullscreen: a small column in the corner opposite the mode switch.
+   A column (not a row) so it never gets in the way of the controls in the middle. */
+.corner-buttons {
+  position: fixed;
+  bottom: 3vh;
+  inset-inline-end: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 10;
+  transition: opacity 0.3s;
+}
+.corner-btn {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+}
+.corner-btn svg { width: 22px; height: 22px; }
+.lang-btn {
+  font-size: 18px;
+  font-weight: 600;
+}
+/* Can't change these while the timer runs */
+#app[data-state="running"] .corner-buttons {
+  opacity: 0;
+  pointer-events: none;
+}
