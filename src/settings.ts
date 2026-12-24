@@ -112,6 +112,8 @@ export function sanitizeSettings(raw: unknown, defaults: Settings): Settings {
 
 const STORE_FILE = "settings.json";
 const KEY = "settings";
+// On the web, all sites of one GitHub user share the same localStorage, so use our own name there.
+const WEB_KEY = "teacher-timer.settings";
 const inApp = "__TAURI_INTERNALS__" in window;
 let store: Store | null = null;
 
@@ -123,7 +125,7 @@ export async function loadSettings(): Promise<Settings> {
       store = await load(STORE_FILE, { defaults: {}, autoSave: 300 });
       return sanitizeSettings(await store.get(KEY), defaults);
     }
-    return sanitizeSettings(JSON.parse(localStorage.getItem(KEY) ?? "null"), defaults);
+    return sanitizeSettings(JSON.parse(localStorage.getItem(WEB_KEY) ?? "null"), defaults);
   } catch (error) {
     console.error("Could not load settings, using defaults", error);
     return defaults;
@@ -135,6 +137,10 @@ export function saveSettings(settings: Settings): void {
   if (inApp) {
     store?.set(KEY, settings).catch((error) => console.error("Could not save settings", error));
   } else {
-    localStorage.setItem(KEY, JSON.stringify(settings));
+    try {
+      localStorage.setItem(WEB_KEY, JSON.stringify(settings));
+    } catch (error) {
+      console.error("Could not save settings", error); // storage full or blocked by the browser
+    }
   }
 }

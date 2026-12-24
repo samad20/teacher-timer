@@ -63,12 +63,17 @@ npm run tauri build  # runs `tsc && vite build`, then a release Rust build, then
 
 After building, test the installed app, not only dev: settings saved after reopening, fullscreen (F), sound Test, and that fonts/styles load (the CSP in `tauri.conf.json` is strict: `script-src 'self'`; inline `style=""` is allowed). If something works in dev but not in the build, check the CSP first.
 
+## Web version (GitHub Pages)
+
+https://samad20.github.io/teacher-timer/ is the same app in a browser. Every push to `main` runs `.github/workflows/web.yml`: tests, `npm run build:web`, publish. To try it locally: `npm run build:web`, then `npx vite preview --base=/teacher-timer/ --outDir dist-web --port 4173` and open http://localhost:4173/teacher-timer/. Anything from `@tauri-apps/*` must stay behind the `inApp` check, with a browser fallback.
+
 ## 5. App icon
 
 Source is `app-icon.svg` (purple tile, white sand clock, amber sand). To change it:
 
 ```powershell
 npx tauri icon app-icon.svg
+Copy-Item app-icon.svg public/icon.svg   # browser tab icon
 Remove-Item -Recurse -Force src-tauri/icons/android, src-tauri/icons/ios
 ```
 
@@ -80,4 +85,4 @@ Git repo on branch `main`. `node_modules`, `dist`, `src-tauri/target` are ignore
 
 ## Settings storage (for debugging)
 
-In the app, settings are in `%APPDATA%\app.teachertimer.desktop\settings.json` (key `settings`); in the browser dev page, `localStorage["settings"]`. `sanitizeSettings` repairs bad or old values on load.
+In the app, settings are in `%APPDATA%\app.teachertimer.desktop\settings.json` (key `settings`); in the browser dev page, `localStorage["teacher-timer.settings"]`. `sanitizeSettings` repairs bad or old values on load.

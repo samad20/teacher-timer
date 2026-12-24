@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Teacher Timer app icon: purple tile, white sand clock, amber sand. Source for `npx tauri icon`. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8f87e8"/>
+      <stop offset="1" stop-color="#534ab7"/>
+    </linearGradient>
+    <clipPath id="glass">
+      <path d="M352 232 H672 Q672 420 532 512 Q672 604 672 792 H352 Q352 604 492 512 Q352 420 352 232 Z"/>
+    </clipPath>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="220" fill="url(#bg)"/>
+  <!-- glass -->
+  <path d="M352 232 H672 Q672 420 532 512 Q672 604 672 792 H352 Q352 604 492 512 Q352 420 352 232 Z"
+        fill="#ffffff" fill-opacity="0.22"/>
+  <!-- sand: a little left on top, a pile below -->
+  <g clip-path="url(#glass)" fill="#ffc35a">
+    <rect x="300" y="380" width="424" height="140"/>
+    <path d="M300 800 L300 700 Q512 560 724 700 L724 800 Z"/>
+  </g>
+  <rect x="505" y="505" width="14" height="190" rx="7" fill="#ffc35a"/>
+  <path d="M352 232 H672 Q672 420 532 512 Q672 604 672 792 H352 Q352 604 492 512 Q352 420 352 232 Z"
+        fill="none" stroke="#ffffff" stroke-width="30" stroke-linejoin="round"/>
+  <!-- top and bottom caps -->
+  <rect x="300" y="196" width="424" height="56" rx="28" fill="#ffffff"/>
+  <rect x="300" y="772" width="424" height="56" rx="28" fill="#ffffff"/>
+</svg>
