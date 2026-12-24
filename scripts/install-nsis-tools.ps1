@@ -20,6 +20,33 @@ function Assert-Hash([string]$Path, [string]$Algorithm, [string]$Expected) {
   Write-Host "OK  $(Split-Path $Path -Leaf)"
 }
 
+# Expand-Archive stops halfway when antivirus is still scanning a file that was just written
+# ("used by another process"). This waits for the scan to finish, up to 15 seconds per file.
+# A file that antivirus really blocks still stops the script with the error.
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+function Expand-Zip([string]$Zip, [string]$Destination) {
+  $archive = [IO.Compression.ZipFile]::OpenRead($Zip)
+  try {
+    foreach ($entry in $archive.Entries) {
+      if (-not $entry.Name) { continue } # a folder
+      $target = Join-Path $Destination $entry.FullName
+      New-Item -ItemType Directory -Force (Split-Path $target) | Out-Null
+      for ($try = 1; ; $try++) {
+        try {
+          [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $target, $true)
+          break
+        } catch {
+          $locked = $_.Exception.InnerException -is [IO.IOException]
+          if (-not $locked -or $try -ge 30) { throw }
+          Start-Sleep -Milliseconds 500
+        }
+      }
+    }
+  } finally {
+    $archive.Dispose()
+  }
+}
+
 $nsisZip = Join-Path $Downloads "nsis-3.13.zip"
 $utilsZip = Join-Path $Downloads "nsis_tauri_utils.zip"
 Assert-Hash $nsisZip SHA1 "DB14F8AF2EA346B786C6AE19343F61AAF5E09B8E"
@@ -28,11 +55,16 @@ Assert-Hash $utilsZip SHA256 "83AEDE92017AC290A7F2BD606B01950CAB2C0E88093D5F2DC9
 $tools = Join-Path (Split-Path $PSScriptRoot -Parent) "src-tauri\target\.tauri"
 $nsis = Join-Path $tools "NSIS-3.13"
 $utils = Join-Path $tools "NSIS-plugins\nsis_tauri_utils-0.6.1"
+
+# Start clean: only the two folders this script makes are replaced.
+foreach ($folder in $nsis, $utils) {
+  if (Test-Path $folder) { Remove-Item $folder -Recurse -Force }
+}
 New-Item -ItemType Directory -Force $utils | Out-Null
 
-# The zip has one top folder, nsis-3.13 (the same folder as NSIS-3.13 on Windows).
-Expand-Archive $nsisZip -DestinationPath $tools -Force
-Expand-Archive $utilsZip -DestinationPath $utils -Force
+# The NSIS zip has one top folder, nsis-3.13 (the same folder as NSIS-3.13 on Windows).
+Expand-Zip $nsisZip $tools
+Expand-Zip $utilsZip $utils
 
 # The same checks Tauri makes before it accepts the tools.
 Assert-Hash (Join-Path $nsis "NSIS.exe") SHA1 "6D45D4E8CCF18FE1FDAC9164058F356102A2ECF2"

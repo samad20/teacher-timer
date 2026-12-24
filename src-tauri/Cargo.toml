@@ -1,6 +1,6 @@
 [package]
 name = "teacher-timer"
-version = "1.0.0"
+version = "1.0.1"
 description = "Countdown timer for teachers: daily classroom and exam modes"
 authors = ["Samad20"]
 license = "MIT"

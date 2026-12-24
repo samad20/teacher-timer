@@ -45,7 +45,7 @@ Change the version in **all three** places, same number:
 - `src-tauri/Cargo.toml` → `version`
 - `src-tauri/tauri.conf.json` → `"version"`
 
-Then commit.
+Run `npm version <version> --no-git-tag-version` for the first one (it also updates `package-lock.json`), and change the installer file name in both languages of `README.md`. Then commit.
 
 ## 4. Build the installer
 
@@ -60,6 +60,8 @@ npm run tauri build  # runs `tsc && vite build`, then a release Rust build, then
 - The installer is unsigned, so Windows SmartScreen warns ("More info → Run anyway"); mention this when sharing.
 
 **If the build ends with `invalid peer certificate: UnknownIssuer`:** the app compiled, but Tauri could not download its NSIS tools, because this PC's certificate store is behind (Windows' own `Invoke-WebRequest` to `release-assets.githubusercontent.com` fails too). Don't work around TLS. Ask the user to download the two zips named at the top of `scripts/install-nsis-tools.ps1` in their browser, then run `powershell -ExecutionPolicy Bypass -File scripts\install-nsis-tools.ps1` and build again. The script checks fingerprints and fills `src-tauri/target/.tauri` (`bundle.useLocalToolsDir` in `tauri.conf.json`), so `cargo clean` means running it again. If the Tauri CLI version changes, take the new links, fingerprints and folder names from `crates/tauri-bundler/src/bundle/windows/nsis/mod.rs` in the tauri repo at that version's tag; don't guess them from the CLI binary.
+
+If only that last step failed (the output says `Built application`), don't compile again: after the script, run `npm run tauri bundle -- --bundles nsis`. The tools folder can lose files between builds, so run the script again whenever Tauri says `NSIS.exe is missing`.
 
 After building, test the installed app, not only dev: settings saved after reopening, fullscreen (F), sound Test, and that fonts/styles load (the CSP in `tauri.conf.json` is strict: `script-src 'self'`; inline `style=""` is allowed). If something works in dev but not in the build, check the CSP first.
 

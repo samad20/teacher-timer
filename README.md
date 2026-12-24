@@ -28,7 +28,7 @@
 
 ## التثبيت
 
-1. حمّل الملف `Teacher-Timer_1.0.0_x64-setup.exe` من [صفحة الإصدارات](https://github.com/samad20/teacher-timer/releases/latest).
+1. حمّل الملف `Teacher-Timer_1.0.1_x64-setup.exe` من [صفحة الإصدارات](https://github.com/samad20/teacher-timer/releases/latest).
 2. شغّله واتبع الخطوات.
 
 يحتاج ويندوز 10 أو 11. قد يظهر "Windows protected your PC" لأن المثبّت غير موقّع؛ اضغط **More info ← Run anyway**.
@@ -85,7 +85,7 @@ A free countdown timer for school screens and projectors, in **English and Arabi
 
 ## Install
 
-1. Download `Teacher-Timer_1.0.0_x64-setup.exe` from the [Releases page](https://github.com/samad20/teacher-timer/releases/latest).
+1. Download `Teacher-Timer_1.0.1_x64-setup.exe` from the [Releases page](https://github.com/samad20/teacher-timer/releases/latest).
 2. Run it and follow the steps.
 
 Windows 10 or 11 is needed. The app uses Microsoft Edge WebView2, which Windows already has; if it is missing, the installer gets it (this needs internet once).
