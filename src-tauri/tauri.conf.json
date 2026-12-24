@@ -53,6 +53,7 @@
         "displayLanguageSelector": true,
         "installerIcon": "icons/icon.ico"
       }
-    }
+    },
+    "useLocalToolsDir": true
   }
 }
