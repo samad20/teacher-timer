@@ -11,8 +11,9 @@ import "./styles/controls.css";
 import "./styles/daily.css";
 import "./styles/exam.css";
 import "./styles/setup.css";
+import "./styles/small.css"; // last: overrides the others on small screens
 
-import { isFullscreen, setFullscreen, toggleFullscreen } from "./fullscreen";
+import { canFullscreen, isFullscreen, setFullscreen, toggleFullscreen } from "./fullscreen";
 import { playChime, unlockAudio } from "./sound";
 import { keepScreenAwake } from "./wake-lock";
 import { setLanguage, t } from "./i18n";
@@ -59,7 +60,11 @@ function renderChrome(): void {
       <button class="corner-btn" data-action="setup" aria-label="${t("settings")}" title="${t("settings")}">${ICON_GEAR}</button>
       <button class="corner-btn" data-action="theme" aria-label="${dark ? t("lightMode") : t("darkMode")}" title="${dark ? t("lightMode") : t("darkMode")}">${dark ? ICON_SUN : ICON_MOON}</button>
       <button class="corner-btn lang-btn" data-action="language" aria-label="${t("switchLanguage")}" title="${t("switchLanguage")}">${t("switchLanguageShort")}</button>
-      <button class="corner-btn" data-action="fullscreen" aria-label="${fullLabel}" title="${fullLabel} (F)">${full ? ICON_EXIT_FULLSCREEN : ICON_FULLSCREEN}</button>
+      ${
+        canFullscreen
+          ? `<button class="corner-btn" data-action="fullscreen" aria-label="${fullLabel}" title="${fullLabel} (F)">${full ? ICON_EXIT_FULLSCREEN : ICON_FULLSCREEN}</button>`
+          : ""
+      }
     </div>`;
 }
 

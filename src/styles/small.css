@@ -1,0 +1,253 @@
+/* Phones and small tablets (web version).
+   The Windows app is never smaller than 1024 x 600, so nothing here changes the app,
+   computers or projectors. Import this file last: it overrides the other styles.
+
+   The stage is a size container: cqw/cqh are percentages of the space that is really left for
+   the clock, so it always fits, also when the browser's own bars take part of the screen. */
+@media (max-width: 1000px), (max-height: 500px) {
+  /* The column may not grow with a long subject or saved exam name */
+  .daily,
+  .exam { grid-template-columns: minmax(0, 1fr); }
+  .daily-stage,
+  .exam-stage { container-type: size; }
+
+  /* Mode switch and corner buttons share one row at the bottom; the controls stay above it */
+  .mode-switch,
+  .corner-buttons { bottom: 12px; }
+  .mode-switch { inset-inline-start: 12px; }
+  .mode-switch button { padding: 6px 12px; }
+  .corner-buttons {
+    inset-inline-end: 12px;
+    flex-direction: row;
+    gap: 6px;
+  }
+  .corner-btn { width: 40px; height: 40px; }
+  .daily-controls,
+  .exam-controls { padding: 0 12px 64px; }
+  .controls { gap: 10px; }
+  button { touch-action: manipulation; }
+
+  /* Many or long presets: one row that scrolls sideways, instead of pushing the clock away */
+  .controls-presets {
+    max-width: 100%;
+    flex-wrap: nowrap;
+    justify-content: safe center;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .preset {
+    flex: none;
+    max-width: 75vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 17px;
+    padding: 5px 14px;
+  }
+
+  /* Daily */
+  .daily-top { padding-top: 12px; }
+  .daily-label {
+    max-width: calc(100vw - 24px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .hourglass { height: 80cqh; }
+  .daily-digits { font-size: min(60cqh, 21cqw); }
+  .trophy { width: min(36cqh, 40cqw); }
+  .done-text { font-size: min(26cqh, 16cqw); }
+
+  /* Exam */
+  .exam-header {
+    gap: 10px;
+    padding: 10px 16px;
+  }
+  .exam-title { gap: 8px; }
+  .exam-subject {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2; /* long subjects take two lines instead of being cut */
+    white-space: normal;
+    line-height: 1.6; /* Kufi letters are tall; less than this clips their dots */
+  }
+  .exam-grade { flex: none; }
+  .exam-digits { font-size: min(42cqh, 24cqw); }
+  .exam-progress {
+    width: 86%;
+    height: 10px;
+    margin: 5cqh 0 3cqh;
+  }
+  .exam-times {
+    font-size: clamp(14px, 7cqh, 22px);
+    text-align: center;
+  }
+  .exam-warning-slot {
+    height: clamp(34px, 18cqh, 60px);
+    margin-top: 3cqh;
+  }
+  .exam-warning {
+    padding: 0.25em 0.9em;
+    font-size: clamp(16px, 8cqh, 26px);
+  }
+  .exam-bell svg {
+    width: min(26cqh, 100px);
+    height: min(26cqh, 100px);
+  }
+  .exam-over-title {
+    font-size: min(30cqh, 16cqw);
+    white-space: nowrap;
+  }
+  .exam-over-sub { font-size: min(14cqh, 7cqw); }
+
+  .setup-backdrop { padding: 12px; }
+  .setup-card {
+    max-height: calc(100dvh - 24px);
+    padding: 18px 18px 22px;
+  }
+}
+
+/* Tablets: the controls stay on one line; "Click again to pause" takes two lines in its button */
+@media (min-width: 601px) and (max-width: 1000px) {
+  .controls-main { flex-wrap: nowrap; }
+  .btn-start,
+  .btn-reset {
+    min-width: 0;
+    line-height: 1.15;
+  }
+  .btn-start { flex-basis: 170px; }
+}
+
+/* Upright: sand clock above the numbers */
+@media (max-width: 1000px) and (orientation: portrait) {
+  .daily-clock {
+    flex-direction: column;
+    gap: 4cqh;
+  }
+  .hourglass { height: 52cqh; }
+  .daily-digits { font-size: min(34cqh, 32cqw); }
+}
+
+/* Phone, upright: the time boxes, then two buttons of equal width */
+@media (max-width: 600px) {
+  .preset {
+    font-size: 15px;
+    padding: 5px 11px;
+  }
+  .controls-presets { gap: 6px; }
+  .controls { align-items: stretch; }
+  .controls-main { gap: 8px 10px; }
+  .time-entry {
+    flex: 0 0 100%;
+    justify-content: center;
+    margin: 0;
+  }
+  .te-field input { height: 48px; }
+  .te-colon { line-height: 48px; }
+  /* The width never follows the text, so "Click again to pause" moves nothing */
+  .btn-start,
+  .btn-reset {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 52px;
+    padding: 0 12px;
+    font-size: 19px;
+    line-height: 1.15;
+  }
+  .btn-start.is-armed,
+  .btn-reset.is-armed { font-size: 15px; }
+  .controls-error { text-align: center; }
+
+  .setup-row {
+    flex-direction: column;
+    gap: 0;
+  }
+  .setup-exam { flex-wrap: wrap; }
+  /* Name and time on the first line, grade and buttons on the second */
+  .setup-exam-name { flex: 1 0 calc(100% - 90px); }
+  .setup-exam-time { order: 1; }
+  .setup-exam-grade { order: 2; }
+  .setup-exam .setup-btn { order: 3; }
+  .setup-exam [data-use] { margin-inline-start: auto; }
+}
+
+@media (max-width: 600px) and (min-height: 501px) {
+  /* The grade goes under the subject, so the subject gets the full width */
+  .exam-title {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2px 8px;
+  }
+  .exam-subject { font-size: 17px; }
+  .exam-grade {
+    grid-column: 2;
+    justify-self: start;
+    font-size: 13px;
+  }
+}
+
+/* Phone on its side: very little height, so everything is lower */
+@media (max-height: 500px) {
+  .daily-top { padding-top: 6px; }
+  .daily-label { font-size: 16px; }
+  .exam-header {
+    padding: 5px 16px;
+    font-size: 16px;
+  }
+  .controls { gap: 6px; }
+  .daily-controls,
+  .exam-controls { padding-bottom: 50px; }
+  .mode-switch,
+  .corner-buttons { bottom: 6px; }
+  .corner-btn { width: 36px; height: 36px; }
+  .mode-switch button { padding: 4px 12px; }
+  .preset {
+    font-size: 15px;
+    padding: 2px 13px;
+  }
+  .btn-start,
+  .btn-reset {
+    height: 42px;
+    font-size: 18px;
+    padding: 0 20px;
+  }
+  .te-field input {
+    width: 54px;
+    height: 42px;
+    font-size: 22px;
+  }
+  .te-colon { line-height: 42px; }
+  .te-field span { display: none; } /* the boxes keep their names for screen readers */
+  .controls-error {
+    margin-top: -4px;
+    font-size: 13px;
+  }
+  .exam-times {
+    font-size: 14px;
+    line-height: 28px;
+  }
+  /* No room for both lines: a warning is shown on top of the start and end times */
+  .exam-digits { font-size: min(52cqh, 24cqw); }
+  .exam-warning-slot {
+    height: 28px;
+    margin-top: -28px;
+    z-index: 1;
+  }
+  .exam-warning {
+    padding: 0 0.9em;
+    line-height: 28px;
+  }
+}
+
+@media (max-height: 350px) {
+  .exam-digits { font-size: min(46cqh, 24cqw); }
+  .exam-progress { margin: 2cqh 0 0; height: 8px; }
+}
+
+/* The smallest phones */
+@media (max-width: 360px) {
+  .mode-switch button { padding: 6px 9px; font-size: 14px; }
+  .corner-buttons { gap: 4px; }
+  .corner-btn { width: 36px; height: 36px; }
+}

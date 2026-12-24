@@ -12,6 +12,7 @@
   justify-content: center;
   flex-wrap: wrap;
 }
+.controls-presets { max-width: calc(100vw - 170px); } /* stays clear of the corner buttons */
 .preset {
   border: none;
   border-radius: 999px;

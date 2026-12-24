@@ -4,6 +4,9 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 
 const inApp = "__TAURI_INTERNALS__" in window;
 
+/** False where the browser has no fullscreen for pages (iPhone): then there is no button either. */
+export const canFullscreen = inApp || document.fullscreenEnabled === true;
+
 export async function isFullscreen(): Promise<boolean> {
   return inApp ? getCurrentWindow().isFullscreen() : document.fullscreenElement !== null;
 }

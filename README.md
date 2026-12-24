@@ -35,7 +35,7 @@
 
 ### نسخة المتصفح
 
-تحتاج إلى الإنترنت لفتح الصفحة، وتُحفظ الإعدادات في المتصفح نفسه فقط. وهي مصممة لشاشات الحاسوب وأجهزة العرض. للاختبارات ننصح بنسخة ويندوز.
+تحتاج إلى الإنترنت لفتح الصفحة، وتُحفظ الإعدادات في المتصفح نفسه فقط. وتعمل على الحاسوب والأجهزة اللوحية والهواتف. للاختبارات ننصح بنسخة ويندوز.
 
 ## اختصارات لوحة المفاتيح
 
@@ -94,7 +94,7 @@ Windows may show "Windows protected your PC" because the installer is not signed
 
 ### Browser version
 
-It needs internet to open the page, and settings are saved only in that browser. It is made for computer and projector screens. For exams we recommend the Windows app.
+It needs internet to open the page, and settings are saved only in that browser. It works on computers, tablets and phones. For exams we recommend the Windows app.
 
 ## Keyboard shortcuts
 
