@@ -4,6 +4,8 @@
 
 مؤقت عدّ تنازلي مجاني لشاشات المدارس وأجهزة العرض، **بالعربية والإنجليزية**.
 
+**[▶ جرّبه الآن في المتصفح](https://samad20.github.io/teacher-timer/)** بدون تثبيت، أو [ثبّته على ويندوز](#التثبيت).
+
 [English ↓](#teacher-timer)
 
 ## وضعان
@@ -31,6 +33,10 @@
 
 يحتاج ويندوز 10 أو 11. قد يظهر "Windows protected your PC" لأن المثبّت غير موقّع؛ اضغط **More info ← Run anyway**.
 
+### نسخة المتصفح
+
+تحتاج إلى الإنترنت لفتح الصفحة، وتُحفظ الإعدادات في المتصفح نفسه فقط. وهي مصممة لشاشات الحاسوب وأجهزة العرض. للاختبارات ننصح بنسخة ويندوز.
+
 ## اختصارات لوحة المفاتيح
 
 | المفتاح | الوظيفة |
@@ -54,6 +60,8 @@
 # Teacher Timer
 
 A free countdown timer for school screens and projectors, in **English and Arabic**.
+
+**[▶ Use it now in your browser](https://samad20.github.io/teacher-timer/)** with nothing to install, or [install it on Windows](#install).
 
 [العربية ↑](#مؤقت-المعلم)
 
@@ -83,6 +91,10 @@ A free countdown timer for school screens and projectors, in **English and Arabi
 Windows 10 or 11 is needed. The app uses Microsoft Edge WebView2, which Windows already has; if it is missing, the installer gets it (this needs internet once).
 
 Windows may show "Windows protected your PC" because the installer is not signed. Click **More info → Run anyway**.
+
+### Browser version
+
+It needs internet to open the page, and settings are saved only in that browser. It is made for computer and projector screens. For exams we recommend the Windows app.
 
 ## Keyboard shortcuts
 
