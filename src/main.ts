@@ -19,7 +19,7 @@ import { keepScreenAwake } from "./wake-lock";
 import { setLanguage, t } from "./i18n";
 import { createDailyScreen } from "./screens/daily";
 import { createExamScreen } from "./screens/exam";
-import { examTimeLabel, openSetup } from "./screens/setup";
+import { openSetup } from "./screens/setup";
 import { loadSettings, saveSettings, type ExamPreset, type Mode, type Settings } from "./settings";
 import { CountdownTimer } from "./timer-engine";
 
@@ -80,15 +80,6 @@ function renderScreen(): void {
       : createExamScreen(host, timer, {
           subject: settings.examSubject.trim() || t("examDefaultSubject"),
           grade: settings.examGrade.trim(),
-          presets: settings.examPresets.map((p) => ({
-            label: `${p.subject || t("examDefaultSubject")}${p.grade ? ` · ${p.grade}` : ""} · ${examTimeLabel(p.seconds)}`,
-            seconds: p.seconds,
-            color: "var(--accent-strong)",
-            onPick: () => {
-              update({ examSubject: p.subject, examGrade: p.grade });
-              renderScreen();
-            },
-          })),
         });
 }
 

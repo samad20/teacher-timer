@@ -4,14 +4,12 @@ import { t } from "../i18n";
 import { createTimeEntry, type EntryFormat } from "./time-entry";
 import type { CountdownTimer, TimerSnapshot } from "../timer-engine";
 
-/** A quick-pick button: "5 min" in daily mode, a saved exam like "Weekly quiz · 25:00" in exam mode. */
+/** A quick time button in daily mode, e.g. "5 min". */
 export interface Preset {
   label: string;
   seconds: number;
   /** Chip color, a CSS color or var(). */
   color: string;
-  /** Called after the time is set (e.g. to also put the saved exam's subject in the header). */
-  onPick?: () => void;
 }
 
 const ICON_PLAY = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>`;
@@ -71,7 +69,6 @@ export function createControls(
 
   const toggleBtn = container.querySelector<HTMLButtonElement>(".btn-start")!;
   const resetBtn = container.querySelector<HTMLButtonElement>(".btn-reset")!;
-  const presetButtons = container.querySelectorAll<HTMLButtonElement>(".preset");
 
   let armed: "toggle" | "reset" | null = null;
   let disarmTimer: ReturnType<typeof setTimeout> | undefined;
@@ -93,8 +90,6 @@ export function createControls(
     toggleBtn.classList.toggle("is-armed", armed === "toggle");
     setContent(resetBtn, `${ICON_RESET}<span>${armed === "reset" ? t("confirmReset") : t("reset")}</span>`);
     resetBtn.classList.toggle("is-armed", armed === "reset");
-    // Exam lock: a saved exam can't replace the time of an exam that is running.
-    presetButtons.forEach((b) => (b.disabled = !!options.confirmWhileRunning && running));
   };
 
   const disarm = () => {
@@ -119,9 +114,7 @@ export function createControls(
     if (!target) return;
     target.blur(); // so Space keeps meaning start/pause instead of clicking the button again
     if (target.dataset.preset) {
-      const preset = presets[Number(target.dataset.preset)];
-      timer.setDuration(preset.seconds);
-      preset.onPick?.();
+      timer.setDuration(presets[Number(target.dataset.preset)].seconds);
     } else if (target.dataset.action === "toggle" || target.dataset.action === "reset") {
       const action = target.dataset.action;
       if (!confirmed(action)) return;

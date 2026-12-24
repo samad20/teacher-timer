@@ -45,7 +45,7 @@ The app is shown on school screens and projectors, read from the back of a class
 
 - **Nothing moves when Start is pressed.** Space for errors and warnings is reserved; showing/hiding controls changes only opacity, never layout.
 - While running, controls and the mouse pointer fade after 2.5 s (`autoHideWhileRunning`); they never hide while a button is armed. Mode switch, corner buttons and settings are hidden while running.
-- Controls: one **Start/Pause** toggle, **Reset**, time entry boxes (MM:SS daily, H:MM:SS exam, with unit labels) and preset chips. **No "Set" button** — typing updates the time live and Start uses it.
+- Controls: one **Start/Pause** toggle, **Reset**, time entry boxes (MM:SS daily, H:MM:SS exam, with unit labels) and, in daily mode only, preset chips. Saved exams are never shown on the exam screen (students see it); they are picked in Settings with **Use**. **No "Set" button** — typing updates the time live and Start uses it.
 - Exam lock: while an exam runs, Pause and Reset need a second click within 3 s ("Click again to …", amber pulse); Space/R do nothing.
 - Shapes: pills (`border-radius: 999px`) for buttons and chips, 46 px round corner buttons, 10–12 px radius for inputs, 20 px for cards. Inputs 44 px+ high so they are easy to hit.
 - **Small screens (web only):** everything for phones and tablets is in `src/styles/small.css`, inside media queries below 1024 x 600 (the Windows app's smallest window), so the app and projectors never change. The clock is sized with `cqw`/`cqh` of the stage. After a layout change, check 320, 375 and 768 px wide, and a phone on its side (812 x 375).

@@ -1,5 +1,5 @@
 // Exam screen: header, progress bar, warnings, "time is up".
-import { autoHideWhileRunning, createControls, type Preset } from "../components/controls";
+import { autoHideWhileRunning, createControls } from "../components/controls";
 import { t } from "../i18n";
 import { displaySeconds, formatClock, type CountdownTimer, type TimerState } from "../timer-engine";
 
@@ -13,8 +13,6 @@ export interface ExamOptions {
   subject: string;
   /** Empty hides the grade tag. */
   grade: string;
-  /** Saved exams shown as quick-pick buttons. */
-  presets: Preset[];
 }
 
 const ICON_SCHOOL = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 5 2 9l10 4 10-4v6"/><path d="M6 10.6V16a6 3 0 0 0 12 0v-5.4"/></svg>`;
@@ -89,7 +87,6 @@ export function createExamScreen(root: HTMLElement, timer: CountdownTimer, info:
   const nowTime = q(".exam-now-time");
 
   const stopControls = createControls(q(".exam-controls"), timer, {
-    presets: info.presets,
     confirmWhileRunning: true,
     entryFormat: "h:mm:ss",
   });
